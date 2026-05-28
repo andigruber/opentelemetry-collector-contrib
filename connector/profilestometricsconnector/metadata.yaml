@@ -1,0 +1,12 @@
+type: profilestometrics
+
+status:
+  class: connector
+  stability:
+    alpha: [profiles_to_metrics]
+  distributions: []
+  codeowners:
+    active: []
+
+tests:
+  config:

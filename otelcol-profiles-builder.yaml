@@ -1,0 +1,30 @@
+# Custom OTel Collector with profilestologs connector
+# Build with: builder --config=otelcol-profiles-builder.yaml
+
+dist:
+  module: github.com/open-telemetry/opentelemetry-collector-contrib/cmd/otelcol-profiles
+  name: otelcol-profiles
+  description: Custom OpenTelemetry Collector with profilestologs connector
+  version: 0.152.0
+  output_path: ./dist/otelcol-profiles
+
+extensions:
+  - gomod: go.opentelemetry.io/collector/extension/zpagesextension v0.152.0
+
+receivers:
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v0.152.0
+
+processors:
+  - gomod: go.opentelemetry.io/collector/processor/batchprocessor v0.152.0
+  - gomod: go.opentelemetry.io/collector/processor/memorylimiterprocessor v0.152.0
+
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/otlpexporter v0.152.0
+  - gomod: go.opentelemetry.io/collector/exporter/otlphttpexporter v0.152.0
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.152.0
+
+connectors:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/profilestologsconnector v0.152.0
+    path: ./connector/profilestologsconnector
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/profilestometricsconnector v0.152.0
+    path: ./connector/profilestometricsconnector

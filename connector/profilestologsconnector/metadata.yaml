@@ -1,0 +1,12 @@
+type: profilestologs
+
+status:
+  class: connector
+  stability:
+    alpha: [profiles_to_logs]
+  distributions: []
+  codeowners:
+    active: []
+
+tests:
+  config:
